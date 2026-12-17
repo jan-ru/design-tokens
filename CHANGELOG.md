@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- The four SAP Horizon token files (Morning, Evening, High Contrast White, High Contrast Black), as exported from
+  Figma, shipped as package data in `design_tokens/horizon/`, with a `NOTICE` for their CC BY 4.0 licence.
+- `design_tokens.tokens`: `load` a theme and read a `colour` by token name, following aliases.
+- `design_tokens.textual`: `render` a theme as the source of a Textual `Theme`, and the command line
+  `python -m design_tokens textual --theme <theme>`.
+- CI (`test` on Python 3.14 and 3.15, `features`, `secrets`), release assets (`metrics.json` and `sbom.cdx.json`),
+  Dependabot, a gitleaks configuration and the feature registry with its specs.
