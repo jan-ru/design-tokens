@@ -5,7 +5,7 @@ from importlib import resources
 
 import pytest
 
-THEMES = ("morning", "evening", "high-contrast-white", "high-contrast-black")
+from design_tokens.tokens import THEMES
 
 
 @pytest.mark.parametrize("theme", THEMES)
