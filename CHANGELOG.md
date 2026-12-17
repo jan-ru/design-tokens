@@ -5,6 +5,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A `package.json`, so pnpm can pin the repository by git tag as `@jan-ru/design-tokens`; it ships only the four token
+  files, `NOTICE` and `LICENSE`.
+
 ## [0.1.0] — 2026-12-17
 
 ### Added

@@ -12,10 +12,12 @@ name = "The Horizon token files and loading a colour from them"
 spec = "docs/specs/tokens.md"
 code = [
   "NOTICE",
+  "package.json",
   "design_tokens/__init__.py",
   "design_tokens/horizon/**",
   "design_tokens/tokens.py",
   "tests/__init__.py",
+  "tests/test_npm_manifest.py",
   "tests/test_package.py",
   "tests/test_tokens.py",
 ]
