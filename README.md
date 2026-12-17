@@ -18,6 +18,17 @@ design-tokens = { git = "https://github.com/jan-ru/design-tokens", tag = "v0.1.0
 The token files ship inside the package, in `design_tokens/horizon/`: `morning`, `evening`, `high-contrast-white`
 and `high-contrast-black`, each `<theme>.tokens.json`.
 
+## Pinning from Node
+
+The repository is also installable by pnpm from a git tag, as `@jan-ru/design-tokens`:
+
+```bash
+pnpm add -D github:jan-ru/design-tokens#v0.1.1
+```
+
+Only the token files and their notices are installed; read them from
+`node_modules/@jan-ru/design-tokens/design_tokens/horizon/<theme>.tokens.json`.
+
 ## Command line
 
 ```bash

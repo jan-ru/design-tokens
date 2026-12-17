@@ -1,6 +1,6 @@
 [project]
 name = "design-tokens"
-version = "0.1.0"
+version = "0.1.1"
 description = "The SAP Horizon design tokens as one released source, with a renderer for a Textual theme"
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
