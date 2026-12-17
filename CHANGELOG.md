@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] — 2026-12-17
+
 ### Added
 
 - The four SAP Horizon token files (Morning, Evening, High Contrast White, High Contrast Black), as exported from
