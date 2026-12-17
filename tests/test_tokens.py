@@ -80,3 +80,20 @@ def test_an_alias_to_nothing_raises_key_error_naming_the_target():
     tokens = {"G": {"sapA": {"$type": "color", "$value": "{G.sapGone}"}}}
     with pytest.raises(KeyError, match="G.sapGone"):
         colour(tokens, "sapA")
+
+
+def test_a_translucent_colour_is_refused_naming_it():
+    # sapContent_DisabledTextColor is #F5F6F7 at alpha 0.6 in evening; its hex alone would read as opaque.
+    with pytest.raises(ValueError, match="sapContent_DisabledTextColor"):
+        colour(load("evening"), "sapContent_DisabledTextColor")
+
+
+def test_an_alias_to_a_translucent_colour_is_refused():
+    tokens = {
+        "G": {
+            "sapA": {"$type": "color", "$value": "{G.sapB}"},
+            "sapB": {"$type": "color", "$value": {"hex": "#000000", "alpha": 0.5}},
+        }
+    }
+    with pytest.raises(ValueError, match="sapB"):
+        colour(tokens, "sapA")

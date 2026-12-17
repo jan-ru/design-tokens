@@ -31,4 +31,4 @@ Textual.
 - An unknown theme is refused: `tests/test_textual.py::test_an_unknown_theme_raises_value_error`
 - `python -m design_tokens textual` prints the evening theme, and `--theme` names another: `tests/test_cli.py::test_textual_prints_the_evening_theme_by_default`, `tests/test_cli.py::test_textual_theme_prints_the_named_theme`
 - An unknown theme exits 2 with argparse's message, and no command exits 2: `tests/test_cli.py::test_an_unknown_theme_exits_2_with_argparse_s_message`, `tests/test_cli.py::test_no_command_exits_2`
-- `--version` prints `design-tokens <version>`: `tests/test_cli.py::test_version_prints_the_package_name_and_installed_version`
+- `--version` prints `design-tokens <version>`, and no other command needs the package metadata: `tests/test_cli.py::test_a_command_still_runs_when_the_package_metadata_is_not_installed`, `tests/test_cli.py::test_version_prints_the_package_name_and_installed_version`

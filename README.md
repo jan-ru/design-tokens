@@ -40,6 +40,7 @@ Then run the tests and release; consumers pick the change up by moving their pin
 
 ## Licences
 
-- The code is MIT ([LICENSE](LICENSE)).
+- The code is MIT ([LICENSE](LICENSE)); the package metadata says `MIT AND CC-BY-4.0` because the wheel carries
+  the token files too.
 - The token files are SAP's, from the Figma Community file "SAP Fiori for Web UI Kit", licensed under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [NOTICE](NOTICE).

@@ -37,3 +37,15 @@ def test_version_prints_the_package_name_and_installed_version():
 
 def test_no_command_exits_2():
     assert run().returncode == 2
+
+
+def test_a_command_still_runs_when_the_package_metadata_is_not_installed():
+    code = (
+        "import importlib.metadata as m, sys\n"
+        "def missing(name): raise m.PackageNotFoundError(name)\n"
+        "m.version = missing\n"
+        "from design_tokens.__main__ import main\n"
+        "sys.exit(main(['textual']))\n"
+    )
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
+    assert (result.returncode, result.stdout) == (0, render("evening"))

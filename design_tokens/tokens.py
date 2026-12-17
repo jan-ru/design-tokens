@@ -56,6 +56,8 @@ def _hex(tokens: dict, token: dict, name: str, seen: tuple[str, ...]) -> str:
         if target in seen:
             raise ValueError(f"alias cycle at {name!r}: {' -> '.join((*seen, target))}")
         return _hex(tokens, _at(tokens, target), target, (*seen, target))
+    if value.get("alpha", 1) != 1:
+        raise ValueError(f"colour {name!r} is translucent (alpha {value['alpha']}); a hex value cannot carry that")
     return value["hex"].lower()
 
 
@@ -71,7 +73,7 @@ def colour(tokens: dict, name: str) -> str:
 
     Raises:
         KeyError: No token has that key, or an alias names a token that does not exist.
-        ValueError: The token is not a colour, two tokens share the key, or aliases form a cycle.
+        ValueError: The token is not a colour, is translucent, two tokens share the key, or aliases form a cycle.
     """
     found = [(path, token) for path, token in _tokens(tokens) if path[-1] == name]
     if not found:
