@@ -1,6 +1,7 @@
 """The npm manifest that lets pnpm pin the repository by git tag."""
 
 import json
+import os
 import shutil
 import subprocess
 import tomllib
@@ -38,18 +39,32 @@ def test_the_manifest_licence_equals_the_python_licence():
     assert MANIFEST["license"] == PYPROJECT["project"]["license"]
 
 
-def test_the_manifest_is_private_and_declares_nothing_to_install_or_run():
+def test_the_manifest_is_private_and_named_for_the_scope():
     assert MANIFEST["private"] is True
     assert MANIFEST["name"] == "@jan-ru/design-tokens"
-    assert not {"dependencies", "scripts", "exports", "main"} & MANIFEST.keys()
+
+
+def test_the_manifest_has_exactly_the_allowed_keys_so_it_installs_and_runs_nothing():
+    assert set(MANIFEST) == {"name", "version", "description", "private", "license", "repository", "files"}
+
+
+def test_every_files_entry_matches_a_tracked_file():
+    tracked = tracked_files()
+    unmatched = [
+        e for e in MANIFEST["files"] if not any(f.startswith(e) if e.endswith("/") else f == e for f in tracked)
+    ]
+    assert unmatched == []
 
 
 def test_files_cover_the_four_token_files_and_the_notices_and_nothing_else_under_design_tokens():
     assert covered_by_files() == TOKEN_FILES | {"NOTICE", "LICENSE"}
 
 
-@pytest.mark.skipif(shutil.which("npm") is None, reason="npm is not on PATH, so the tarball cannot be listed")
 def test_npm_pack_lists_the_token_files_the_notices_the_manifest_and_the_readme():
+    if shutil.which("npm") is None:
+        if os.environ.get("CI"):
+            pytest.fail("npm is not on PATH under CI, so the tarball cannot be listed")
+        pytest.skip("npm is not on PATH, so the tarball cannot be listed")
     out = subprocess.run(
         ["npm", "pack", "--dry-run", "--json"], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout
