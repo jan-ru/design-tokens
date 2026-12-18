@@ -50,7 +50,7 @@ def test_ci_runs_ruff_ruff_format_ty_deptry_and_pytest_on_python_3_14_and_3_15_w
         "uv run ruff format --check",
         "uv run ty check",
         "uv run deptry .",
-        "uv run pytest",
+        "uv run pytest --cov=design_tokens --cov-report=term-missing --cov-fail-under=100",
     ]
 
 

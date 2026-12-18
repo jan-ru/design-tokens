@@ -5,6 +5,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- CI fails when a line of `design_tokens` is not covered by the tests. The command-line tests run `main` in-process,
+  so coverage sees them (it was 72 %, now 100 %).
+
 ## [0.1.1] — 2026-12-17
 
 ### Added

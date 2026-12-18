@@ -67,8 +67,8 @@ On a published release, or by hand with a `tag` input:
 - Failures are counted and failing gates reported: errors count as failed tests, ty warnings are not type errors: `tests/test_release_metrics.py::test_failures_are_reported_not_hidden`
 - A report that is not given or whose file is missing is left out, and the gates are still written: `tests/test_release_metrics.py::test_what_was_not_measured_is_left_out`, `tests/test_release_metrics.py::test_a_missing_report_file_counts_as_not_measured`
 - With nothing measured the file still validates and has no `quality` or `gates`: `tests/test_release_metrics.py::test_nothing_measured_still_validates`
-- An unreadable report of each kind (cut-short JUnit, coverage without totals, empty ruff output, ty without its
-  summary) is left out with a warning: `tests/test_release_metrics.py::test_an_unreadable_report_counts_as_not_measured`
+- An unreadable report of each kind (cut-short JUnit, coverage without totals, empty ruff output or JSON that is not a
+  list, ty without its summary) is left out with a warning: `tests/test_release_metrics.py::test_an_unreadable_report_counts_as_not_measured`, `tests/test_release_metrics.py::test_a_ruff_report_that_is_not_a_list_is_unreadable`
 - `measured_at` defaults to now in UTC, and `source` is left out without a run URL: `tests/test_release_metrics.py::test_measured_at_defaults_to_now_in_utc`
 - A bad commit, ref, repository or gate is refused with exit 2 and no file: `tests/test_release_metrics.py::test_bad_arguments_are_refused`
 - A Scorecard result and a secrets count are written under `security`, together or alone, and `security` is left out
