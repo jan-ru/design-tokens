@@ -27,7 +27,7 @@ jobs:
       - run: uv run ruff format --check
       - run: uv run ty check
       - run: uv run deptry . # every dependency declared and used
-      - run: uv run pytest
+      - run: uv run pytest --cov=design_tokens --cov-report=term-missing --cov-fail-under=100
 
   # Every tracked file owned by a feature in features.toml, and every spec statement citing a test that exists
   # (jan-ru/control-tower ADR-0016). The check is control-tower's released action (its ADR-0038), pinned by commit

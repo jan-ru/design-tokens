@@ -20,7 +20,7 @@ attached.
 ## Decisions
 
 - **No runtime dependencies** (`dependencies = []`): the package reads its own JSON and prints text. The dev group
-  holds deptry 0.25.1 (pinned), jsonschema, pytest, PyYAML (to read the workflows in tests), ruff and ty.
+  holds deptry 0.25.1 (pinned), jsonschema, pytest, pytest-cov, PyYAML (to read the workflows in tests), ruff and ty.
 - **uv and a committed lockfile.** CI and the release jobs install with `--locked` (`--frozen` for the SBOM).
 - **Python 3.14 or later**: `requires-python = ">=3.14"`, ruff's `target-version = "py314"`, classifiers for 3.14 and
   3.15, and a CI matrix of both.
@@ -35,7 +35,7 @@ attached.
 ## CI (`main.yml`)
 
 On pushes to `main` and on every pull request: **`test`** (3.14 and 3.15: `uv sync --locked`, `ruff check`,
-`ruff format --check`, `ty check`, `deptry .`, `pytest`), **`features`** (control-tower's released action) and
+`ruff format --check`, `ty check`, `deptry .`, `pytest` with every line of `design_tokens` covered), **`features`** (control-tower's released action) and
 **`secrets`** (pull requests only: gitleaks over the pull request's commits).
 
 ## Releases (`release-assets.yml`)
@@ -54,7 +54,7 @@ Weekly, on Mondays, for GitHub Actions and for uv.
 
 - The package needs Python 3.14 or later: `tests/test_workflows.py::test_the_package_needs_python_3_14_or_later`
 - CI has exactly the jobs the `main` ruleset requires: `tests/test_workflows.py::test_ci_has_the_jobs_the_main_ruleset_requires`
-- CI runs ruff, ruff format, ty, deptry and pytest on Python 3.14 and 3.15 with the locked dependencies: `tests/test_workflows.py::test_ci_runs_ruff_ruff_format_ty_deptry_and_pytest_on_python_3_14_and_3_15_with_the_locked_dependencies`
+- CI runs ruff, ruff format, ty, deptry and pytest on Python 3.14 and 3.15 with the locked dependencies, and fails when a line of `design_tokens` is not covered: `tests/test_workflows.py::test_ci_runs_ruff_ruff_format_ty_deptry_and_pytest_on_python_3_14_and_3_15_with_the_locked_dependencies`
 - CI fails when a tracked file belongs to no feature or a spec cites a test that does not exist: `tests/test_workflows.py::test_ci_checks_that_every_file_belongs_to_a_feature_and_every_citation_exists`
 - Every pull request's commits are scanned for secrets: `tests/test_workflows.py::test_every_pull_request_s_commits_are_scanned_for_secrets`
 - A published release gets its `metrics.json` and `sbom.cdx.json` attached, and no PDF: `tests/test_workflows.py::test_a_published_release_gets_its_metrics_and_sbom_attached`, `tests/test_workflows.py::test_a_release_has_no_pdf_job`

@@ -245,3 +245,8 @@ def test_a_bad_secrets_count_is_refused(tmp_path, count):
         rm.main([*base, "--secrets-found", count])
     assert exc.value.code == 2
     assert not (tmp_path / "m.json").exists()
+
+
+def test_a_ruff_report_that_is_not_a_list_is_unreadable():
+    with pytest.raises(rm.Unreadable, match="not a list"):
+        rm.lint_errors('{"errors": []}')
