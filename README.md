@@ -12,7 +12,7 @@ The package has no runtime dependencies and is not published to an index; a cons
 
 ```toml
 [tool.uv.sources]
-design-tokens = { git = "https://github.com/jan-ru/design-tokens", tag = "v0.1.0" }
+design-tokens = { git = "https://github.com/jan-ru/design-tokens", tag = "v0.1.1" }
 ```
 
 The token files ship inside the package, in `design_tokens/horizon/`: `morning`, `evening`, `high-contrast-white`

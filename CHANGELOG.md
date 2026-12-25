@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **The shared agent rules** (jan-ru/control-tower#197): `AGENTS.md` starts with the block generated from control-tower's `docs/policies/agents.md` (its ADR-0045), and `CLAUDE.md` is a link to it, so every agent reads the same rules. Regenerate the block with control-tower's `github-config agents <checkout>`, never by hand.
+
 ### Changed
 
 - CI fails when a line of `design_tokens` is not covered by the tests. The command-line tests run `main` in-process,
