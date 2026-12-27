@@ -33,11 +33,22 @@ Only the token files and their notices are installed; read them from
 
 ```bash
 python -m design_tokens textual --theme evening   # a Textual Theme, as Python source, on stdout
+python -m design_tokens great-docs                # a stylesheet for a Great Docs site, light and dark, on stdout
 python -m design_tokens --version
 ```
 
 The themes are `morning`, `evening` (the default), `high-contrast-white` and `high-contrast-black`. The output is
 source text: the package never imports Textual, so the consumer's module imports `Theme` and holds what is printed.
+
+A documentation site built with Great Docs 0.18 commits the output of `great-docs`, for example as `horizon.css`, and
+names it in its `great-docs.yml`:
+
+```yaml
+quarto:
+  format:
+    html:
+      css: horizon.css
+```
 
 ## Regenerating after a Figma change
 
