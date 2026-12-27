@@ -34,6 +34,15 @@ code = [
 ]
 
 [[feature]]
+id = "great-docs-stylesheet"
+name = "The stylesheet for Great Docs sites"
+spec = "docs/specs/great-docs-stylesheet.md"
+code = [
+  "design_tokens/great_docs.py",
+  "tests/test_great_docs.py",
+]
+
+[[feature]]
 id = "release-metrics"
 name = "Release metrics"
 spec = "docs/specs/release-metrics.md"

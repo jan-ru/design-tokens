@@ -11,6 +11,7 @@ from importlib.metadata import PackageNotFoundError, version
 import pytest
 
 from design_tokens import __main__ as cli
+from design_tokens import great_docs
 from design_tokens.textual import render
 from design_tokens.tokens import THEMES
 
@@ -32,6 +33,10 @@ def test_textual_prints_the_evening_theme_by_default(capsys):
 def test_textual_theme_prints_the_named_theme(capsys):
     for theme in THEMES:
         assert run(capsys, "textual", "--theme", theme) == (0, render(theme), "")
+
+
+def test_great_docs_prints_the_stylesheet(capsys):
+    assert run(capsys, "great-docs") == (0, great_docs.render(), "")
 
 
 def test_an_unknown_theme_exits_2_with_argparse_s_message(capsys):
