@@ -1,6 +1,6 @@
 {
   "name": "@jan-ru/design-tokens",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "The SAP Horizon token files, for pinning by git tag",
   "private": true,
   "license": "MIT AND CC-BY-4.0",
