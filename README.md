@@ -12,7 +12,7 @@ The package has no runtime dependencies and is not published to an index; a cons
 
 ```toml
 [tool.uv.sources]
-design-tokens = { git = "https://github.com/jan-ru/design-tokens", tag = "v0.1.1" }
+design-tokens = { git = "https://github.com/jan-ru/design-tokens", tag = "v0.2.0" }
 ```
 
 The token files ship inside the package, in `design_tokens/horizon/`: `morning`, `evening`, `high-contrast-white`
@@ -23,7 +23,7 @@ and `high-contrast-black`, each `<theme>.tokens.json`.
 The repository is also installable by pnpm from a git tag, as `@jan-ru/design-tokens`:
 
 ```bash
-pnpm add -D github:jan-ru/design-tokens#v0.1.1
+pnpm add -D github:jan-ru/design-tokens#v0.2.0
 ```
 
 Only the token files and their notices are installed; read them from

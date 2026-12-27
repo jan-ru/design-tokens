@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-27
+
 ### Added
 
 - `python -m design_tokens great-docs` prints a stylesheet that gives a Great Docs 0.18 site the Horizon colours, Morning
