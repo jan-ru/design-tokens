@@ -8,7 +8,7 @@
 - **Code:** [`pyproject.toml`](../../pyproject.toml), [`.python-version`](../../.python-version),
   [`uv.lock`](../../uv.lock), [`features.toml`](../../features.toml), [`.gitleaks.toml`](../../.gitleaks.toml),
   [`main.yml`](../../.github/workflows/main.yml), [`release-assets.yml`](../../.github/workflows/release-assets.yml),
-  [`dependabot.yml`](../../.github/dependabot.yml)
+  [`report.yml`](../../.github/workflows/report.yml), [`dependabot.yml`](../../.github/dependabot.yml)
 - **Related:** [tokens](tokens.md), [textual theme](textual-theme.md), [release metrics](release-metrics.md)
 
 ## Goal
@@ -44,6 +44,12 @@ On a published release, or by hand with a `tag` input: **`scorecard`** and **`me
 ([release metrics](release-metrics.md)), and **`sbom`**, a CycloneDX 1.5 file written by
 `uv export --frozen --format cyclonedx1.5 --no-dev` from the tag's `uv.lock`.
 
+## Daily report (`report.yml`)
+
+Every day at 05:17 UTC, or by hand, jan-ru/control-tower's shared workflow makes this repository's report on itself: a page
+as the run's summary, and a file that goes to the app at `https://report.jrmuller.nl`, behind a login (control-tower
+ADR-0050 to ADR-0052). It may read this repository, and uses no secret.
+
 ## Dependabot
 
 Weekly, on Mondays, for GitHub Actions and for uv.
@@ -59,3 +65,4 @@ Weekly, on Mondays, for GitHub Actions and for uv.
 - Every pull request's commits are scanned for secrets: `tests/test_workflows.py::test_every_pull_request_s_commits_are_scanned_for_secrets`
 - A published release gets its `metrics.json` and `sbom.cdx.json` attached, and no PDF: `tests/test_workflows.py::test_a_published_release_gets_its_metrics_and_sbom_attached`, `tests/test_workflows.py::test_a_release_has_no_pdf_job`
 - The metrics job measures `design_tokens`: `tests/test_workflows.py::test_the_metrics_job_measures_the_design_tokens_package`
+- The daily report comes from control-tower's shared workflow, pinned to a commit, daily and by hand, which may only read and ask for a signed token: `tests/test_workflows.py::test_the_daily_report_is_control_tower_s_shared_workflow_which_may_only_read`
