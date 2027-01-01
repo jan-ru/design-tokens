@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Four more shared agent rules** (jan-ru/control-tower#250): on merging, committing over a failing check, checking before stating, and deleting. `AGENTS.md` takes them over from control-tower's `docs/policies/agents.md` (its ADR-0053).
+
 ## [0.2.0] — 2026-12-27
 
 ### Added
